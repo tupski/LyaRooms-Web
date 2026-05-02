@@ -59,5 +59,15 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
     },
   };
 };
-
-export default config;
+// config/database.ts
+export default ({ env }: { env: any }) => ({
+  connection: {
+    client: "postgres",
+    connection: {
+      connectionString: env("DATABASE_URL"),
+      ssl: env.bool("DATABASE_SSL", false)
+        ? { rejectUnauthorized: false }
+        : false,
+    },
+  },
+});

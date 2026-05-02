@@ -13,4 +13,24 @@ const config: Core.Config.Middlewares = [
   'strapi::public',
 ];
 
-export default config;
+// config/middlewares.ts
+
+export default [
+  "strapi::errors",
+  "strapi::security",
+  {
+    name: "strapi::cors",
+    config: {
+      enabled: true,
+      origin: ["https://lyarooms.com", "http://localhost:3000"],
+      headers: "*",
+    },
+  },
+  "strapi::poweredBy",
+  "strapi::logger",
+  "strapi::query",
+  "strapi::body",
+  "strapi::session",
+  "strapi::favicon",
+  "strapi::public",
+];

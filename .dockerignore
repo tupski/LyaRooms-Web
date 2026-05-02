@@ -1,0 +1,9 @@
+node_modules
+.cache
+build
+dist
+.tmp
+.env
+.git
+.gitignore
+README.md
